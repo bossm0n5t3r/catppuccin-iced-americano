@@ -1,0 +1,8 @@
+{
+  "overrides": [
+    {
+      "files": "ports/zed/themes/*.json",
+      "options": { "printWidth": 1 }
+    }
+  ]
+}

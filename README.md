@@ -6,7 +6,7 @@ Unofficial Catppuccin Latte derivative, **palette v0.2.0 / experimental**.
 > blue-black typography, vivid blue accents and a clearer text hierarchy, designed
 > with protanopia and deuteranopia color distinctions in mind.
 
-*The quiet confidence of blue-black typography.*
+_The quiet confidence of blue-black typography._
 
 Iced Americano is a reinterpretation of Catppuccin Latte, not a generic white IDE
 theme. Accessibility means useful distinctions, readable roles and non-color cues;
@@ -16,14 +16,14 @@ The source of truth is [`palette/iced-americano.json`](palette/iced-americano.js
 
 **[Explore the palette website](https://bossm0n5t3r.github.io/catppuccin-iced-americano/)**
 CSS color chips for all 26 tokens, a side-by-side Catppuccin Latte comparison
-with labeled, highlighted modified rows, direct Ghostty, JetBrains and oh-my-pi
+with labeled, highlighted modified rows, direct Ghostty, JetBrains, oh-my-pi and Zed
 installation guides, and usage limits.
 No images, JavaScript, external fonts or runtime dependencies.
 
 ## Identity baseline and palette policy
 
 | Token     | Catppuccin Latte | Iced Americano |
-|-----------|------------------|----------------|
+| --------- | ---------------- | -------------- |
 | Text      | `#4C4F69`        | `#25334D`      |
 | Blue      | `#1E66F5`        | `#1D62ED`      |
 | Mauve     | `#8839EF`        | `#7E0B97`      |
@@ -42,7 +42,7 @@ Exact values and the original Latte colors are recorded in `colors` and
 
 **Pause discretionary palette tuning at this baseline.** The next development focus
 is expressing this fixed palette consistently and readably in Ghostty, JetBrains,
-oh-my-pi and the future Zed port, not optimizing the colors themselves.
+oh-my-pi and Zed, not optimizing the colors themselves.
 
 The central palette defines the project's design identity. Adapting controls, syntax
 roles and derived highlights to an application is a port's responsibility. **Do not change the central palette to
@@ -68,8 +68,9 @@ The palette and releases are versioned separately.
 - **Release version** (`version` in [`gradle.properties`](gradle.properties)): changes
   with every release, including port-only changes such as syntax role mappings or derived
   colors. Every port shares it: it is the JetBrains plugin version and ZIP name, the
-  Ghostty theme header and the `v<version>` tag, and each release publishes every
-  implemented port. After changing it, run `./gradlew :tooling:generateGhostty`.
+  Ghostty theme header, the Zed `extension.toml` and the `v<version>` tag, and each release
+  publishes every implemented port. After changing it, run `./gradlew :tooling:generateGhostty`
+  and `./gradlew :tooling:generateZed`.
 - A palette change always ships in a new release, so the release version is never older
   than the palette version. Before 1.0, a patch release fixes or adjusts existing output
   and a minor release adds a port, a palette change or a notable new mapping.
@@ -79,7 +80,7 @@ The palette and releases are versioned separately.
 - **Ghostty:** [installation, mapping and limitations](ports/ghostty/README.md).
 - **JetBrains:** [theme plugin structure, build and installation](ports/jetbrains/README.md).
 - **oh-my-pi:** [installation, mapping and limitations](ports/oh-my-pi/README.md).
-- **Zed:** not implemented.
+- **Zed:** [installation, mapping and limitations](ports/zed/README.md).
 
 ## Usage limits
 
@@ -99,15 +100,17 @@ The palette and releases are versioned separately.
 ## Commands
 
 | Command                                                                    | Description                                                                                                                              |
-|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `./gradlew ktfmtFormat`                                                    | Format Kotlin and Gradle Kotlin DSL using KotlinLang style. Run before checks.                                                           |
-| `./gradlew ktfmtCheck :tooling:build`                                      | Check formatting, build tooling, run tests, validate the palette, and check Ghostty, oh-my-pi, JetBrains and site output read-only.      |
+| `./gradlew ktfmtCheck :tooling:build`                                      | Check formatting, build tooling, run tests, validate the palette, and check Ghostty, oh-my-pi, Zed, JetBrains and site output read-only. |
 | `./gradlew :tooling:validatePalette`                                       | Validate tokens, HEX values, and required contrast pairs against the unrounded 4.5:1 threshold. Diagnostic pairs do not fail validation. |
 | `./gradlew :tooling:reportCvd`                                             | Print CVD simulations and color-distance diagnostics; not accessibility certification.                                                   |
 | `./gradlew :tooling:generateGhostty`                                       | Regenerate the Ghostty theme from the shared palette.                                                                                    |
 | `./gradlew :tooling:checkGhostty`                                          | Check the generated Ghostty theme without modifying it.                                                                                  |
 | `./gradlew :tooling:generateOhMyPi`                                        | Regenerate the oh-my-pi theme from the shared palette.                                                                                   |
 | `./gradlew :tooling:checkOhMyPi`                                           | Check the generated oh-my-pi theme without modifying it.                                                                                 |
+| `./gradlew :tooling:generateZed`                                           | Regenerate the Zed extension manifest and theme from the shared palette.                                                                 |
+| `./gradlew :tooling:checkZed`                                              | Check the generated Zed extension without modifying it.                                                                                  |
 | `./gradlew :tooling:checkJetBrains`                                        | Check JetBrains theme palette colors and registered derived colors without modifying them.                                               |
 | `./gradlew :tooling:generateSite`                                          | Update the palette website from the shared palette.                                                                                      |
 | `./gradlew :tooling:checkSite`                                             | Check the palette website without modifying it.                                                                                          |

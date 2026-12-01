@@ -30,6 +30,7 @@ tasks.processTestResources {
 val palettePath = providers.gradleProperty("palette").orElse("palette/iced-americano.json")
 val ghosttyOutputPath = providers.gradleProperty("output").orElse("ports/ghostty/iced-americano")
 val ohMyPiOutputPath = "ports/oh-my-pi/iced-americano.json"
+val zedOutputDirectory = "ports/zed"
 val releaseVersion = providers.gradleProperty("version")
 val toolingMainClass = application.mainClass
 val toolingClasspath = sourceSets.main.get().runtimeClasspath
@@ -116,6 +117,42 @@ val checkOhMyPi =
         )
     }
 
+tasks.register<JavaExec>("generateZed") {
+    group = "generation"
+    description = "Generate the Zed extension manifest and theme from the shared palette."
+    classpath = toolingClasspath
+    mainClass = toolingMainClass
+    workingDir(repositoryDirectory)
+    args(
+        "generate-zed",
+        "--palette",
+        palettePath.get(),
+        "--output-dir",
+        zedOutputDirectory,
+        "--release",
+        releaseVersion.get(),
+    )
+}
+
+val checkZed =
+    tasks.register<JavaExec>("checkZed") {
+        group = "verification"
+        description = "Check the Zed extension is current without writing files."
+        classpath = toolingClasspath
+        mainClass = toolingMainClass
+        workingDir(repositoryDirectory)
+        args(
+            "generate-zed",
+            "--palette",
+            palettePath.get(),
+            "--output-dir",
+            zedOutputDirectory,
+            "--release",
+            releaseVersion.get(),
+            "--check",
+        )
+    }
+
 val checkJetBrains =
     tasks.register<JavaExec>("checkJetBrains") {
         group = "verification"
@@ -148,7 +185,7 @@ val checkSite =
 tasks.named<JavaExec>("run") { workingDir(repositoryDirectory) }
 
 tasks.named("check") {
-    dependsOn(validatePalette, checkGhostty, checkOhMyPi, checkJetBrains, checkSite)
+    dependsOn(validatePalette, checkGhostty, checkOhMyPi, checkZed, checkJetBrains, checkSite)
 }
 
 tasks.named<Test>("test") { useJUnitPlatform() }
